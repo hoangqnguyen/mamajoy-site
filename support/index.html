@@ -6,7 +6,13 @@
 <link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;700&family=Pangolin&display=swap" rel="stylesheet">
-<style>
+<script>
+(function(){var S=['vi','es','de','fr','ja','ko','nl','it','sv','pt','id','th','tr','pl','fi','sk'];try{var q=new URLSearchParams(location.search).get('lang');if(q){localStorage.setItem('mj_lang',q);}
+var saved=localStorage.getItem('mj_lang');if(saved||location.pathname!=='/')return;
+var ls=navigator.languages||[navigator.language||'en'];
+for(var i=0;i<ls.length;i++){var c=(ls[i]||'').toLowerCase().split('-')[0];if(c==='nb'||c==='nn'||c==='no')c='';if(c==='en')return;if(S.indexOf(c)>=0){location.replace('/'+c+'/');return;}}}catch(e){}})();
+function mjSet(c){try{localStorage.setItem('mj_lang',c);}catch(e){}location.href=c==='en'?'/':'/'+c+'/';}
+</script><style>
 :root{--bg:#FFF6F1;--card:#fff;--ink:#3A2A2C;--mute:#7A6669;--rose:#D9566F;--honey:#E89B12;--pink:#F7819A;--line:#F1DED8}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Comfortaa,system-ui,-apple-system,sans-serif}
@@ -16,7 +22,7 @@ header{padding:18px 0}header .wrap{display:flex;align-items:center;justify-conte
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:28px Pangolin,cursive}
 .brand img{width:40px;height:40px;border-radius:10px}
 .m{color:var(--rose)}.j{color:var(--honey)}
-nav a{margin-left:18px;color:var(--mute);text-decoration:none;font-size:15px}nav a:hover{color:var(--rose)}
+nav{display:flex;align-items:center;flex-wrap:wrap}nav a{margin-left:18px;color:var(--mute);text-decoration:none;font-size:15px}nav a:hover{color:var(--rose)}
 h1,h2,h3{font-family:Pangolin,cursive;font-weight:400;line-height:1.2}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:30px 0 50px}
 .hero h1{font-size:54px;margin:0 0 14px}.hero p{font-size:19px;color:var(--mute);margin:0 0 26px}
@@ -33,12 +39,13 @@ h1,h2,h3{font-family:Pangolin,cursive;font-weight:400;line-height:1.2}
 .doc h1{font-size:42px;margin:0 0 4px}.doc h2{font-size:26px;margin:30px 0 6px}.doc .eff{color:var(--mute);font-size:14px}
 details{border-top:1px solid var(--line);padding:14px 0}details summary{cursor:pointer;font-weight:700}
 .mail{display:inline-block;background:var(--rose);color:#fff;text-decoration:none;border-radius:999px;padding:12px 24px;font-weight:700}
+.lang{margin-left:18px;font:14px Comfortaa,system-ui,sans-serif;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 10px}
 footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--mute);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}footer a{color:var(--mute);margin-right:16px}
 @media(max-width:760px){header .wrap{flex-wrap:wrap}nav a{margin:0 14px 0 0}main{overflow-wrap:anywhere}.hero{grid-template-columns:1fr}.hero h1{font-size:40px}.feats{grid-template-columns:1fr}nav a{margin-left:10px}.doc{padding:24px 20px}}
 </style></head><body>
 <header><div class="wrap"><a class="brand" href="/"><img src="/img/icon.png" alt=""><span><span class="m">Mama</span><span class="j">joy</span></span></a>
-<nav><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></nav></div></header>
+<nav><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><select class="lang" aria-label="Language" onchange="mjSet(this.value)"><option value="en" selected>English</option><option value="vi">Tiếng Việt</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="nl">Nederlands</option><option value="it">Italiano</option><option value="sv">Svenska</option><option value="pt">Português</option><option value="id">Bahasa Indonesia</option><option value="th">ไทย</option><option value="tr">Türkçe</option><option value="pl">Polski</option><option value="fi">Suomi</option><option value="sk">Slovenčina</option></select></nav></div></header>
 <main class="wrap"><div class="doc"><h1>Support</h1><p>We are a small team and read every message. Write to us and we usually reply within 1–2 business days.</p>
 <p><a class="mail" href="mailto:support@mamajoy.app?subject=Mamajoy%20support">Email support@mamajoy.app</a></p>
 <p style="color:var(--mute);font-size:14px">Please include your iPhone model, iOS version and Mamajoy version (Us tab > About).</p>
